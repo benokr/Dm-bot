@@ -32,7 +32,7 @@ async def dm테스트(ctx, count: int, *, message: str):
     count = max(1, min(count, 50))
     for i in range(count):
         try:
-            await ctx.author.send(f"[{i+1}/{count}] {message}")
+            await ctx.author.send(message)
         except discord.Forbidden:
             await ctx.send("DM이 막혀 있어요. 서버 설정에서 DM 허용을 켜주세요.")
             return
