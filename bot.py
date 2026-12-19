@@ -11,7 +11,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 ALLOWED_IDS = {
     1552946900066377730,  # 본인 ID
-    987654321098765432,  # 두 번째 사람 ID
+    1346002990905163809,  # 두 번째 사람 ID
 }
 
 @bot.command()
