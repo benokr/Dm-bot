@@ -9,19 +9,10 @@ intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-ALLOWED_IDS = {
-    1552946900066377730,  # 본인 ID
-    1346002990905163809,  # 두 번째 사람 ID
-}
-
 
 @bot.command()
 async def dm(ctx, user_id: int, *, message: str):
-    """유저 ID로 아무에게나 DM 보내기"""
-    if ctx.author.id not in ALLOWED_IDS:
-        await ctx.send("허용된 사람만 쓸 수 있어요.")
-        return
-
+    """유저 ID로 아무에게나 DM 보내기 (누구나 사용 가능)"""
     try:
         user = await bot.fetch_user(user_id)
     except discord.NotFound:
@@ -46,9 +37,6 @@ async def dm(ctx, user_id: int, *, message: str):
 
 @bot.command()
 async def dm테스트(ctx, count: int, *, message: str):
-    if ctx.author.id not in ALLOWED_IDS:
-        await ctx.send("허용된 사람만 쓸 수 있어요.")
-        return
     count = max(1, min(count, 50))
     for i in range(count):
         try:
