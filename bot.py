@@ -105,7 +105,7 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
             else:
                 await ctx.send(f"전송 실패: {e} (성공 {success}/{count})")
                 return
-        await asyncio.sleep(0.3)
+        await asyncio.sleep(0.5)
 
     await ctx.send(f"`{user}` ({user.id})에게 {success}개 보냈어요 ✅")
 
