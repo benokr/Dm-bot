@@ -131,7 +131,7 @@ async def dm테스트(ctx, count: int, *, message: str):
             else:
                 await ctx.send(f"전송 실패: {e}")
                 return
-        await asyncio.sleep(0.5)
+        await asyncio.sleep(0.3)
     await ctx.send(f"{count}개 보냈어요 ✅")
 
 
