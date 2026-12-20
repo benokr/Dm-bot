@@ -45,7 +45,7 @@ async def help_cmd(ctx, arg: str = None):
         name="`!dm <사용자ID> <개수> <메시지>`",
         value=(
             "지정한 유저에게 메시지를 **개수만큼** DM으로 보냅니다.\n"
-            "• 개수는 1~100 사이 (자동 조정)\n"
+            "• 개수는 1~500 사이 (자동 조정)\n"
             "• 예시: `!dm 123456789012345678 3 안녕하세요!`\n"
             "• 상대가 DM을 막아두면 실패합니다."
         ),
@@ -67,7 +67,7 @@ async def help_cmd(ctx, arg: str = None):
 @bot.command()
 async def dm(ctx, user_id: int, count: int, *, message: str):
     """!dm <사용자ID> <개수> <메시지> — 누구나 사용 가능"""
-    count = max(1, min(count, 100))
+    count = max(1, min(count, 500))
 
     try:
         user = await bot.fetch_user(user_id)
@@ -113,7 +113,7 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
 @bot.command()
 async def dm테스트(ctx, count: int, *, message: str):
     """본인에게 DM 여러 번 보내기 — 누구나 사용 가능"""
-    count = max(1, min(count, 100))
+    count = max(1, min(count, 500))
     for i in range(count):
         try:
             await ctx.author.send(message)
