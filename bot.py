@@ -52,7 +52,7 @@ async def help_cmd(ctx, arg: str = None):
         name="`!dm <사용자ID> <개수> <메시지>`",
         value=(
             "지정한 유저에게 메시지를 **개수만큼** DM으로 보냅니다.\n"
-            "• 개수는 1~1000 사이 (자동 조정)\n"
+            "• 개수는 1~999 사이 (자동 조정)\n"
             "• 예시: `!dm 123456789012345678 3 안녕하세요!`\n"
             "• 상대가 DM을 막아두면 실패합니다.\n"
             "• **허용된 사람만** 사용 가능합니다."
@@ -83,7 +83,7 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
         await ctx.send("허용된 사람만 쓸 수 있어요.")
         return
 
-    count = max(1, min(count, 1000))
+    count = max(1, min(count, 999))
 
     try:
         user = await bot.fetch_user(user_id)
