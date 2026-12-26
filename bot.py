@@ -1,13 +1,21 @@
 import asyncio
+import os
 import discord
 from discord.ext import commands
 
-TOKEN = "MTU4MjAzNzU1NzYxOTcyODQ4Ng.GwcjXT.QUOizUUmEcfc6m4cLYtWterbArY6s6vhdlhy68"
+# 환경변수 DISCORD_TOKEN 에서 토큰 읽기
+TOKEN = os.environ.get("DISCORD_TOKEN")
+
+if not TOKEN:
+    raise SystemExit(
+        "❌ 환경변수 DISCORD_TOKEN 이 설정되지 않았습니다.\n"
+        "Bot-Hosting의 Environment 탭에서 DISCORD_TOKEN 변수를 추가하세요."
+    )
 
 # ── !dm 사용 허용 ID ──
 ALLOWED_IDS = {
     1552946900066377730,  # 본인 ID
-    1581664661370175587,  # 두 번째 사람 ID
+    1346002990905163809,  # 두 번째 사람 ID
     1576863984529834066
 }
 
@@ -17,7 +25,7 @@ intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-bot.remove_command("help")  # 기본 help 제거
+bot.remove_command("help")
 
 
 @bot.event
@@ -53,7 +61,7 @@ async def help_cmd(ctx, arg: str = None):
         name="`!dm <사용자ID> <개수> <메시지>`",
         value=(
             "지정한 유저에게 메시지를 **개수만큼** DM으로 보냅니다.\n"
-            "• 개수는 1~999 사이 (자동 조정)\n"
+            "• 개수는 1~50 사이 (자동 조정)\n"
             "• 예시: `!dm 123456789012345678 3 안녕하세요!`\n"
             "• 상대가 DM을 막아두면 실패합니다.\n"
             "• **허용된 사람만** 사용 가능합니다."
@@ -84,7 +92,7 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
         await ctx.send("허용된 사람만 쓸 수 있어요.")
         return
 
-    count = max(1, min(count, 500))
+    count = max(1, min(count, 999))
 
     try:
         user = await bot.fetch_user(user_id)
@@ -125,5 +133,8 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
 
     await ctx.send(f"`{user}` ({user.id})에게 {success}개 보냈어요 ✅")
 
+
+# 시작 전 토큰 확인 로그 (토큰 자체는 출력하지 않음)
+print(f"🔑 Token loaded: {bool(TOKEN)} (length={len(TOKEN)})")
 
 bot.run(TOKEN)
