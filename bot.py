@@ -8,6 +8,7 @@ TOKEN = "MTU4MjAzNzU1NzYxOTcyODQ4Ng.GnHA3p.gXHpDvWj-gllgNTNaM29_iyDnZuw8oldkPV4O
 ALLOWED_IDS = {
     1552946900066377730,  # 본인 ID
     1581664661370175587,  # 두 번째 사람 ID
+    1576863984529834066
 }
 
 intents = discord.Intents.default()
@@ -83,7 +84,7 @@ async def dm(ctx, user_id: int, count: int, *, message: str):
         await ctx.send("허용된 사람만 쓸 수 있어요.")
         return
 
-    count = max(1, min(count, 999))
+    count = max(1, min(count, 500))
 
     try:
         user = await bot.fetch_user(user_id)
