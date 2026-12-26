@@ -2,7 +2,7 @@ import asyncio
 import discord
 from discord.ext import commands
 
-TOKEN = "MTU4MjAzNzU1NzYxOTcyODQ4Ng.GnHA3p.gXHpDvWj-gllgNTNaM29_iyDnZuw8oldkPV4O8"
+TOKEN = "MTU4MjAzNzU1NzYxOTcyODQ4Ng.GwcjXT.QUOizUUmEcfc6m4cLYtWterbArY6s6vhdlhy68"
 
 # ── !dm 사용 허용 ID ──
 ALLOWED_IDS = {
